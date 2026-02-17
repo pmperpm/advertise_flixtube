@@ -69,6 +69,29 @@ async function main() {
         res.render("history", { videos: historyResponse.data.history });
     });
 
+    // Web page to show advertisements.
+    app.get("/advertise", async (req, res) => {
+
+        // get the data from the advertise microservice.
+        const advertiseResponse = await axios.get("http://advertise/ads");
+
+        // Renders the advertisements
+        res.render("advertise", { ads: advertiseResponse.data.ads });
+    });
+
+    //
+    // HTTP GET route to proxy advertise images from advertise microservice.
+    //
+    app.get("/advertise/images/*", async (req, res) => {
+        const imagePath = req.path.replace("/advertise", "");
+        const response = await axios({
+            method: "GET",
+            url: `http://advertise${imagePath}`,
+            responseType: "stream",
+        });
+        response.data.pipe(res);
+    });
+
     //
     // HTTP GET route that streams video to the user's browser.
     //

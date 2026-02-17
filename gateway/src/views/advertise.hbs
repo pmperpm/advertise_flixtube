@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+
+        <title>FlixTube: Advertise</title>
+
+        <link rel="stylesheet" href="/css/tailwind.min.css">
+        <link rel="stylesheet" href="/css/app.css">
+    </head>
+    <body>
+        <div class="flex flex-col">
+            <div class="border-b-2 bg-gray-100">
+                <div class="nav flex flex-row items-center mt-1 p-2">
+                    <div class="text-xl font-bold">
+                        FlixTube
+                    </div>
+                    <div class="ml-16">
+                        <a href="/">Videos</a>
+                    </div>
+                    <div class="ml-4">
+                        <a href="/upload">Upload</a>
+                    </div>
+                    <div class="ml-4">
+                        <a href="/history">History</a>
+                    </div>
+                    <div class="ml-4 border-b-2 border-blue-600">
+                        <a href="/advertise">Advertise</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="m-4">
+                <h1>Featured E-Commerce Sites</h1>
+                <div class="m-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {{#each ads}}
+                        <div class="border-2 rounded-lg p-4 hover:shadow-lg transition-shadow">
+                            <div class="flex flex-col items-center">
+                                <img src="/advertise{{this.imageUrl}}" alt="{{this.name}}" class="w-48 h-48 mb-4 object-contain">
+                                <h2 class="text-xl font-bold mb-2">{{this.name}}</h2>
+                                <p class="text-gray-600 mb-4 text-center">{{this.description}}</p>
+                                <a href="{{this.url}}" target="_blank" class="bg-blue-300 text-black px-6 py-2 rounded hover:bg-orange-600">
+                                    Visit Site
+                                </a>
+                            </div>
+                        </div>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
